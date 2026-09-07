@@ -211,6 +211,7 @@ lasarsmodelClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       ##DESCRIPTIVES####
       #Remove non-converging subjects
       nc_ps <- results_df$subject[results_df$convergence != 'Success']
+      og_results_df <- results_df
       results_df <- results_df[!results_df$subject %in% nc_ps, ]
       
       if(length(nc_ps) != 0){
@@ -266,7 +267,7 @@ lasarsmodelClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         #Call $perform() with a callback
         option$perform(function(action) {
           list(
-            data = results_df,
+            data = og_results_df,
             title = 'Subject-level Results'
           )
         })

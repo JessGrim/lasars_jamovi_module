@@ -1,7 +1,7 @@
 refs:
     latstatonly2025:
         type: 'article'
-        author: Grimmond, J., Brown, S. D., & Briatte, F.
+        author: Grimmond, J., Brown, S. D., & Hawkins, G. E.
         year: 2025
         title: "A solution to the pervasive problem of response bias in self-reports"
         publisher: 'Proceedings of the National Academy of Sciences'
@@ -13,7 +13,7 @@ refs:
     
     GGally:
         type: 'software'
-        author: Schloerke, B., Cook, D., Larmarange, J., & Hawkins, G. E.
+        author: Schloerke, B., Cook, D., Larmarange, J., & Briatte, F.
         year: 2023
         title: 'GGally: Extension to "ggplot2"'
         publisher: '[R package]. Retrieved from https://CRAN.R-project.org/package=GGally'

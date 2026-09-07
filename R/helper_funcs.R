@@ -168,7 +168,7 @@ process_results <- function(results_list, data, subject, mu_indices = NULL,
   results_df <- as.data.frame(results_df, stringsAsFactors = FALSE)
   rownames(results_df) <- unique(data[[subject]])
   results_df$convergence <- ifelse(results_df$convergence == 0, "Success",
-    ifelse(results_df$convergence == 1, "Error - Limit Reached",
+    ifelse(results_df$convergence == 1, "Error - Iteration Limit Reached",
       paste0("Error - optim code: ", results_df$convergence)))
   check_cols <- setdiff(names(results_df), "convergence")
   has_upper <- apply(results_df[check_cols], 1, function(x) any(x == upper_bound))
