@@ -169,6 +169,7 @@ lasarsmodelClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
             fit <- optim(
               par = start_vals,
               fn = ll_func,
+              control = list(maxit = 1000),
               data = this_subj_data,
               subscale = subscale,
               response = response,
