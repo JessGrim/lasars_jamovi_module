@@ -6,7 +6,7 @@
 # -----------------------------------------------------------------------------
 
 check_required_inputs <- function(options) {
-  is.null(options$subject) || is.null(options$response) || is.null(options$subscale)
+  is.null(options$subject) || is.null(options$response) || is.null(options$latent_state)
 }
 
 check_direction_requirements <- function(self,
@@ -63,11 +63,11 @@ check_direction_requirements <- function(self,
 }
 
 check_latent_states <- function(self) {
-  scale_levels <- unique(self$data[[self$options$subscale]])
-  if (!is.null(self$options$subscale) && length(scale_levels) <= 1) {
+  scale_levels <- unique(self$data[[self$options$latent_state]])
+  if (!is.null(self$options$latent_state) && length(scale_levels) <= 1) {
     msg <- paste0(
       "This analysis requires more than 1 latent state.\n",
-      "The '", self$options$subscale, "' column only contains levels: ",
+      "The '", self$options$latent_state, "' column only contains levels: ",
       paste(scale_levels, collapse = ", ")
     )
     notice <- jmvcore::Notice$new(options = self$options, name = 'tooFewLS')
@@ -131,10 +131,10 @@ make_thresholds <- function(K, centrePref_alpha, oddsPref_gamma, directionPref_o
   lambda
 }
 
-build_mu_parameter_names <- function(data, subscale) {
-  if (is.null(subscale) || is.null(data[[subscale]]))
+build_mu_parameter_names <- function(data, latent_state) {
+  if (is.null(latent_state) || is.null(data[[latent_state]]))
     return(character())
-  paste0("mu.", unique(data[[subscale]]))
+  paste0("mu.", unique(data[[latent_state]]))
 }
 
 build_lasars_response_style_names <- function(estDirectPref) {

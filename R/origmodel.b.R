@@ -11,13 +11,13 @@ origmodelClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         return()
       if (!check_direction_requirements(self, direction_required = TRUE,
                                        dir_var_name = 'direction',
-                                       rev_label_name = 'dirRev'))
+                                       rev_label_name = 'rev_label'))
         return()
       if (!check_latent_states(self))
         return()
       
       #THE LL FUNCTION####
-      ll_func <- function(x, data, subscale, response, direction = NULL, rev_label = NULL, resp_opts) {
+      ll_func <- function(x, data, latent_state, response, direction = NULL, rev_label = NULL, resp_opts) {
         
         no_of_cuts <- resp_opts - 1
         fixed_cut <- ifelse(no_of_cuts%% 2 == 0, (ceiling(no_of_cuts/2) + 1), ceiling(no_of_cuts/2))
@@ -57,7 +57,7 @@ origmodelClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         }
         
         #Mus
-        scales <- unique(data[[subscale]])
+        scales <- unique(data[[latent_state]])
         
         mu <- c()
         for (i in 1:length(scales)){
@@ -74,11 +74,11 @@ origmodelClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           for(i in scales) {
             for (j in unique(data[[direction]])){
               if(j != rev_label){
-                use_trials <- data[[subscale]] == i & data[[direction]] == j
+                use_trials <- data[[latent_state]] == i & data[[direction]] == j
                 p <- diff(c(0, pnorm(c(cutpoints, Inf), mu[i], sd)))
                 like[use_trials] <- p[data[[response]][use_trials]]
               } else if (j == rev_label) {
-                use_trials <- data[[subscale]] == i & data[[direction]] == j
+                use_trials <- data[[latent_state]] == i & data[[direction]] == j
                 p <- diff(c(0, pnorm(c(cutpoints, Inf), -mu[i], sd)))
                 like[use_trials] <- p[data[[response]][use_trials]]
               }
@@ -86,7 +86,7 @@ origmodelClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           }
         } else{
           for(i in scales){
-            use_trials <- data[[subscale]] == i
+            use_trials <- data[[latent_state]] == i
             p <- diff(c(0, pnorm(c(cutpoints, Inf), mu[i], sd)))
             like[use_trials] <- p[data[[response]][use_trials]]
           }
@@ -101,16 +101,16 @@ origmodelClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       data <- self$data
       response <- self$options$response
       subject <- self$options$subject
-      subscale <- self$options$subscale
+      latent_state <- self$options$latent_state
       direction <- self$options$direction
-      rev_label <- self$options$dirRev
+      rev_label <- self$options$rev_label
       resp_opts <- self$options$resp_opts
       subj_est_table <- self$options$subj_est_table
       
       #DEFINE STARTPOINTS (dynamically)####
       #mu pars
-      mu_starts <- c(rep(0, length(unique(data[[subscale]]))))
-      names(mu_starts) <- c(paste0('mu.', unique(data[[subscale]])))
+      mu_starts <- c(rep(0, length(unique(data[[latent_state]]))))
+      names(mu_starts) <- c(paste0('mu.', unique(data[[latent_state]])))
       
       #Response pars
       no_of_cuts <- resp_opts - 1
@@ -158,7 +158,7 @@ origmodelClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
               fn = ll_func,
               control = list(maxit = 1000),
               data = this_subj_data,
-              subscale = subscale,
+              latent_state = latent_state,
               response = response,
               direction = direction,
               rev_label = rev_label,

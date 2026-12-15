@@ -7,7 +7,7 @@ lasarsmodelOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
     public = list(
         initialize = function(
             response = NULL,
-            subscale = NULL,
+            latent_state = NULL,
             subject = NULL,
             direction = NULL,
             rev_label = "",
@@ -26,9 +26,9 @@ lasarsmodelOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
             private$..response <- jmvcore::OptionVariable$new(
                 "response",
                 response)
-            private$..subscale <- jmvcore::OptionVariable$new(
-                "subscale",
-                subscale)
+            private$..latent_state <- jmvcore::OptionVariable$new(
+                "latent_state",
+                latent_state)
             private$..subject <- jmvcore::OptionVariable$new(
                 "subject",
                 subject)
@@ -63,7 +63,7 @@ lasarsmodelOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                 action="open")
 
             self$.addOption(private$..response)
-            self$.addOption(private$..subscale)
+            self$.addOption(private$..latent_state)
             self$.addOption(private$..subject)
             self$.addOption(private$..direction)
             self$.addOption(private$..rev_label)
@@ -75,7 +75,7 @@ lasarsmodelOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
         }),
     active = list(
         response = function() private$..response$value,
-        subscale = function() private$..subscale$value,
+        latent_state = function() private$..latent_state$value,
         subject = function() private$..subject$value,
         direction = function() private$..direction$value,
         rev_label = function() private$..rev_label$value,
@@ -86,7 +86,7 @@ lasarsmodelOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
         get_subj_ests = function() private$..get_subj_ests$value),
     private = list(
         ..response = NA,
-        ..subscale = NA,
+        ..latent_state = NA,
         ..subject = NA,
         ..direction = NA,
         ..rev_label = NA,
@@ -120,7 +120,7 @@ lasarsmodelResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                 rows="",
                 clearWith=list(
                     "response",
-                    "subscale",
+                    "latent_state",
                     "direction",
                     "subject",
                     "resp_opts",
@@ -163,7 +163,7 @@ lasarsmodelResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                 rows="",
                 clearWith=list(
                     "response",
-                    "subscale",
+                    "latent_state",
                     "direction",
                     "subject",
                     "resp_opts",
@@ -211,7 +211,7 @@ lasarsmodelResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                     "ggplot2"),
                 clearWith=list(
                     "response",
-                    "subscale",
+                    "latent_state",
                     "direction",
                     "subject",
                     "resp_opts",
@@ -227,7 +227,7 @@ lasarsmodelResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                 clearWith=list(
                     "subject",
                     "response",
-                    "subscale",
+                    "latent_state",
                     "direction",
                     "rev_label",
                     "estDirectPref",
@@ -259,7 +259,7 @@ lasarsmodelBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' 
 #' @param data .
 #' @param response .
-#' @param subscale .
+#' @param latent_state .
 #' @param subject .
 #' @param direction .
 #' @param rev_label .
@@ -286,7 +286,7 @@ lasarsmodelBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 lasarsmodel <- function(
     data,
     response,
-    subscale,
+    latent_state,
     subject,
     direction,
     rev_label = "",
@@ -300,21 +300,21 @@ lasarsmodel <- function(
         stop("lasarsmodel requires jmvcore to be installed (restart may be required)")
 
     if ( ! missing(response)) response <- jmvcore::resolveQuo(jmvcore::enquo(response))
-    if ( ! missing(subscale)) subscale <- jmvcore::resolveQuo(jmvcore::enquo(subscale))
+    if ( ! missing(latent_state)) latent_state <- jmvcore::resolveQuo(jmvcore::enquo(latent_state))
     if ( ! missing(subject)) subject <- jmvcore::resolveQuo(jmvcore::enquo(subject))
     if ( ! missing(direction)) direction <- jmvcore::resolveQuo(jmvcore::enquo(direction))
     if (missing(data))
         data <- jmvcore::marshalData(
             parent.frame(),
             `if`( ! missing(response), response, NULL),
-            `if`( ! missing(subscale), subscale, NULL),
+            `if`( ! missing(latent_state), latent_state, NULL),
             `if`( ! missing(subject), subject, NULL),
             `if`( ! missing(direction), direction, NULL))
 
 
     options <- lasarsmodelOptions$new(
         response = response,
-        subscale = subscale,
+        latent_state = latent_state,
         subject = subject,
         direction = direction,
         rev_label = rev_label,

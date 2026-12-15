@@ -19,7 +19,7 @@ children:
         label: Latent States Variable
         children:
           - type: VariablesListBox
-            name: subscale
+            name: latent_state
             maxItemCount: 1
             isTarget: true
       - type: TargetLayoutBox

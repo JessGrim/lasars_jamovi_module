@@ -19,7 +19,7 @@ lasarsmodelClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         return()
       
       #THE LL FUNCTION####
-      ll_func <- function(x, data, subscale, response, direction = NULL, rev_label, resp_opts, sample = FALSE) {
+      ll_func <- function(x, data, latent_state, response, direction = NULL, rev_label, resp_opts, sample = FALSE) {
         
         #Fix sd
         sd = 1
@@ -46,7 +46,7 @@ lasarsmodelClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         
         
         #Mus
-        scales <- unique(data[[subscale]])
+        scales <- unique(data[[latent_state]])
         
         mu <- c()
         for (i in 1:length(scales)){
@@ -65,11 +65,11 @@ lasarsmodelClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
             for (j in unique(data[[direction]])) {
               if (j != rev_label){ 
                 #use_trials is a vector which indicates which trials to use this time around
-                use_trials <- data[[subscale]] == i & data[[direction]] == j
+                use_trials <- data[[latent_state]] == i & data[[direction]] == j
                 #samples gets a random sample from a norm dist for all trials which satisfy this loop's conditions
                 samples[use_trials] <- rnorm(sum(use_trials), mu[i], sd)
               } else {
-                use_trials <- data[[subscale]] == i & data[[direction]] == j
+                use_trials <- data[[latent_state]] == i & data[[direction]] == j
                 samples[use_trials] <- rnorm(sum(use_trials), -mu[i], sd)
               }
             }
@@ -89,11 +89,11 @@ lasarsmodelClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
             for(i in scales) {
               for (j in unique(data[[direction]])){
                 if(j != rev_label){
-                  use_trials <- data[[subscale]] == i & data[[direction]] == j
+                  use_trials <- data[[latent_state]] == i & data[[direction]] == j
                   p <- diff(c(0, pnorm(c(cutpoints, Inf), mu[i], sd)))
                   like[use_trials] <- p[data[[response]][use_trials]]
                 } else if (j == rev_label) {
-                  use_trials <- data[[subscale]] == i & data[[direction]] == j
+                  use_trials <- data[[latent_state]] == i & data[[direction]] == j
                   p <- diff(c(0, pnorm(c(cutpoints, Inf), -mu[i], sd)))
                   like[use_trials] <- p[data[[response]][use_trials]]
                 }
@@ -101,7 +101,7 @@ lasarsmodelClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
             }
           } else{
             for(i in scales){
-              use_trials <- data[[subscale]] == i
+              use_trials <- data[[latent_state]] == i
               p <- diff(c(0, pnorm(c(cutpoints, Inf), mu[i], sd)))
               like[use_trials] <- p[data[[response]][use_trials]]
             }
@@ -116,7 +116,7 @@ lasarsmodelClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       data <- self$data
       response <- self$options$response
       subject <- self$options$subject
-      subscale <- self$options$subscale
+      latent_state <- self$options$latent_state
       direction <- self$options$direction
       estDirectPref <- self$options$estDirectPref
       rev_label <- self$options$rev_label
@@ -125,8 +125,8 @@ lasarsmodelClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       
       #DEFINE STARTPOINTS (dynamically)####
       #mu pars
-      mu_starts <- c(rep(0, length(unique(data[[subscale]]))))
-      names(mu_starts) <- c(paste0('mu.', unique(data[[subscale]])))
+      mu_starts <- c(rep(0, length(unique(data[[latent_state]]))))
+      names(mu_starts) <- c(paste0('mu.', unique(data[[latent_state]])))
       
       #Response pars
       if(estDirectPref == TRUE){
@@ -171,7 +171,7 @@ lasarsmodelClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
               fn = ll_func,
               control = list(maxit = 1000),
               data = this_subj_data,
-              subscale = subscale,
+              latent_state = latent_state,
               response = response,
               direction = direction,
               rev_label = rev_label,

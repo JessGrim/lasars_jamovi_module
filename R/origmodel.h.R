@@ -7,10 +7,10 @@ origmodelOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     public = list(
         initialize = function(
             response = NULL,
-            subscale = NULL,
+            latent_state = NULL,
             subject = NULL,
             direction = NULL,
-            dirRev = "",
+            rev_label = "",
             resp_opts = 5,
             ls_plot = FALSE,
             subj_est_table = FALSE,
@@ -25,18 +25,18 @@ origmodelOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..response <- jmvcore::OptionVariable$new(
                 "response",
                 response)
-            private$..subscale <- jmvcore::OptionVariable$new(
-                "subscale",
-                subscale)
+            private$..latent_state <- jmvcore::OptionVariable$new(
+                "latent_state",
+                latent_state)
             private$..subject <- jmvcore::OptionVariable$new(
                 "subject",
                 subject)
             private$..direction <- jmvcore::OptionVariable$new(
                 "direction",
                 direction)
-            private$..dirRev <- jmvcore::OptionString$new(
-                "dirRev",
-                dirRev,
+            private$..rev_label <- jmvcore::OptionString$new(
+                "rev_label",
+                rev_label,
                 default="")
             private$..resp_opts <- jmvcore::OptionInteger$new(
                 "resp_opts",
@@ -58,10 +58,10 @@ origmodelOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 action="open")
 
             self$.addOption(private$..response)
-            self$.addOption(private$..subscale)
+            self$.addOption(private$..latent_state)
             self$.addOption(private$..subject)
             self$.addOption(private$..direction)
-            self$.addOption(private$..dirRev)
+            self$.addOption(private$..rev_label)
             self$.addOption(private$..resp_opts)
             self$.addOption(private$..ls_plot)
             self$.addOption(private$..subj_est_table)
@@ -69,20 +69,20 @@ origmodelOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         }),
     active = list(
         response = function() private$..response$value,
-        subscale = function() private$..subscale$value,
+        latent_state = function() private$..latent_state$value,
         subject = function() private$..subject$value,
         direction = function() private$..direction$value,
-        dirRev = function() private$..dirRev$value,
+        rev_label = function() private$..rev_label$value,
         resp_opts = function() private$..resp_opts$value,
         ls_plot = function() private$..ls_plot$value,
         subj_est_table = function() private$..subj_est_table$value,
         get_subj_ests = function() private$..get_subj_ests$value),
     private = list(
         ..response = NA,
-        ..subscale = NA,
+        ..latent_state = NA,
         ..subject = NA,
         ..direction = NA,
-        ..dirRev = NA,
+        ..rev_label = NA,
         ..resp_opts = NA,
         ..ls_plot = NA,
         ..subj_est_table = NA,
@@ -111,11 +111,11 @@ origmodelResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 rows="",
                 clearWith=list(
                     "response",
-                    "subscale",
+                    "latent_state",
                     "direction",
                     "subject",
                     "resp_opts",
-                    "dirRev"),
+                    "rev_label"),
                 columns=list(
                     list(
                         `name`="par", 
@@ -160,11 +160,11 @@ origmodelResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "ggplot2"),
                 clearWith=list(
                     "response",
-                    "subscale",
+                    "latent_state",
                     "direction",
                     "subject",
                     "resp_opts",
-                    "dirRev")))
+                    "rev_label")))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="resultsTable",
@@ -175,9 +175,9 @@ origmodelResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "subject",
                     "response",
-                    "subscale",
+                    "latent_state",
                     "direction",
-                    "dirRev",
+                    "rev_label",
                     "resp_opts")))}))
 
 origmodelBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
@@ -206,10 +206,10 @@ origmodelBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' 
 #' @param data .
 #' @param response .
-#' @param subscale .
+#' @param latent_state .
 #' @param subject .
 #' @param direction .
-#' @param dirRev .
+#' @param rev_label .
 #' @param resp_opts .
 #' @param ls_plot .
 #' @param subj_est_table .
@@ -231,10 +231,10 @@ origmodelBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 origmodel <- function(
     data,
     response,
-    subscale,
+    latent_state,
     subject,
     direction,
-    dirRev = "",
+    rev_label = "",
     resp_opts = 5,
     ls_plot = FALSE,
     subj_est_table = FALSE,
@@ -244,24 +244,24 @@ origmodel <- function(
         stop("origmodel requires jmvcore to be installed (restart may be required)")
 
     if ( ! missing(response)) response <- jmvcore::resolveQuo(jmvcore::enquo(response))
-    if ( ! missing(subscale)) subscale <- jmvcore::resolveQuo(jmvcore::enquo(subscale))
+    if ( ! missing(latent_state)) latent_state <- jmvcore::resolveQuo(jmvcore::enquo(latent_state))
     if ( ! missing(subject)) subject <- jmvcore::resolveQuo(jmvcore::enquo(subject))
     if ( ! missing(direction)) direction <- jmvcore::resolveQuo(jmvcore::enquo(direction))
     if (missing(data))
         data <- jmvcore::marshalData(
             parent.frame(),
             `if`( ! missing(response), response, NULL),
-            `if`( ! missing(subscale), subscale, NULL),
+            `if`( ! missing(latent_state), latent_state, NULL),
             `if`( ! missing(subject), subject, NULL),
             `if`( ! missing(direction), direction, NULL))
 
 
     options <- origmodelOptions$new(
         response = response,
-        subscale = subscale,
+        latent_state = latent_state,
         subject = subject,
         direction = direction,
-        dirRev = dirRev,
+        rev_label = rev_label,
         resp_opts = resp_opts,
         ls_plot = ls_plot,
         subj_est_table = subj_est_table,

@@ -19,7 +19,7 @@ children:
         label: Latent States Variable
         children:
           - type: VariablesListBox
-            name: subscale
+            name: latent_state
             maxItemCount: 1
             isTarget: true
       - type: TargetLayoutBox
@@ -40,7 +40,7 @@ children:
     margin: large
     children:
       - type: TextBox
-        name: dirRev
+        name: rev_label
         format: string
   - type: LayoutBox
     margin: large

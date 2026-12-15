@@ -12,7 +12,7 @@ items:
       rows: ''
       clearWith:
         - response
-        - subscale
+        - latent_state
         - direction
         - subject
         - resp_opts
@@ -49,7 +49,7 @@ items:
       rows: ''
       clearWith:
         - response
-        - subscale
+        - latent_state
         - direction
         - subject
         - resp_opts
@@ -91,7 +91,7 @@ items:
         - ggplot2
       clearWith:
         - response
-        - subscale
+        - latent_state
         - direction
         - subject
         - resp_opts
@@ -107,7 +107,7 @@ items:
       clearWith:
         - subject
         - response
-        - subscale
+        - latent_state
         - direction
         - rev_label
         - estDirectPref

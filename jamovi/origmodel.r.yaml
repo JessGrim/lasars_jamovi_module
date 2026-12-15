@@ -12,11 +12,11 @@ items:
       rows: ''
       clearWith:
         - response
-        - subscale
+        - latent_state
         - direction
         - subject
         - resp_opts
-        - dirRev
+        - rev_label
       columns:
         - name: par
           title: 'Parameter'
@@ -55,11 +55,11 @@ items:
         - ggplot2
       clearWith:
         - response
-        - subscale
+        - latent_state
         - direction
         - subject
         - resp_opts
-        - dirRev
+        - rev_label
     - name: resultsTable
       title: Subject‑level Results
       type: Table
@@ -69,7 +69,7 @@ items:
       clearWith:
         - subject
         - response
-        - subscale
+        - latent_state
         - direction
-        - dirRev
+        - rev_label
         - resp_opts

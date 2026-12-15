@@ -1,7 +1,7 @@
 Package: lasars
 Type: Package
 Title: Explore and Control Response Style in Survey Responding
-Version: 1.0.1
+Version: 1.2.1
 Author: Jess Grimmond, Guy Hawkins, Scott Brown, Quentin Gronau
 Maintainer: Jess Grimmond <jess.grimmond@newcastle.edu.au>
 Description: This module allows users to apply the Latent State and Response Style (LASARS) model over survey data using maximum likelihood estimation. In doing so, less-biased estimates of latent states can be obtained, alongside interpretable response style parameters. 

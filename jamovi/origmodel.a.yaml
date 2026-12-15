@@ -12,7 +12,7 @@ options:
       title: Response Variable (DV)
       type: Variable
 
-    - name: subscale
+    - name: latent_state
       title: Latent States Variable
       type: Variable
 
@@ -24,7 +24,7 @@ options:
       title: Directional Coding Variable
       type: Variable
       
-    - name: dirRev
+    - name: rev_label
       title: Reverse-coding identifying label
       type: String
       default: ''

@@ -4,7 +4,7 @@
 .jmvrefs <- list(
     `latstatonly2025`=list(
         `type`="article", 
-        `author`="Grimmond, J., Brown, S. D., & Briatte, F.", 
+        `author`="Grimmond, J., Brown, S. D., & Hawkins, G. E.", 
         `year`=2025, 
         `title`="A solution to the pervasive problem of response bias in self-reports", 
         `publisher`="Proceedings of the National Academy of Sciences", 
@@ -15,7 +15,7 @@
         `url`="https://www.pnas.org/doi/10.1073/pnas.2412807122"), 
     `GGally`=list(
         `type`="software", 
-        `author`="Schloerke, B., Cook, D., Larmarange, J., & Hawkins, G. E.", 
+        `author`="Schloerke, B., Cook, D., Larmarange, J., & Briatte, F.", 
         `year`=2023, 
         `title`="GGally: Extension to \"ggplot2\"", 
         `publisher`="[R package]. Retrieved from https://CRAN.R-project.org/package=GGally", 

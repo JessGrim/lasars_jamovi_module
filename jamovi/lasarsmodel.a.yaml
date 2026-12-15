@@ -12,7 +12,7 @@ options:
       title: Response Variable (DV)
       type: Variable
 
-    - name: subscale
+    - name: latent_state
       title: Latent States Variable
       type: Variable
 
