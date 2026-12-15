@@ -12,15 +12,7 @@
         `issue`=3, 
         `pages`="e2412807122", 
         `doi`="https://doi.org/10.1073/pnas.2412807122", 
-        `url`="https://www.pnas.org/doi/10.1073/pnas.2412807122"), 
-    `lasarsPaper2025`=list(
-      `type`="article", 
-      `author`="Grimmond, J. K., Brown, S. D., Gronau, Q. F., & Hawkins, G. E.", 
-      `year`=2026, 
-      `title`="From Psychological States to Survey Responses: A Theory of Latent States and Response Styles", 
-      `publisher`="Preprint - PsyArxiv", 
-      `doi`="https://doi.org/10.31234/osf.io/vuax2_v5", 
-      `url`="https://www.psyarxiv.org/preprint/vuax2/v5"),
+        `url`="https://www.pnas.org/doi/10.1073/pnas.2412807122"),
     `GGally`=list(
         `type`="software", 
         `author`="Schloerke, B., Cook, D., Larmarange, J., & Briatte, F.", 
@@ -34,12 +26,6 @@
         `year`=2016, 
         `title`="ggplot2: Elegant Graphics for Data Analysis", 
         `publisher`="[R package]. Retrieved from https://CRAN.R-project.org/package=ggplot2", 
-        `url`="https://CRAN.R-project.org/package=ggplot2"),
-    `lasars`=list(
-      `type`="software", 
-      `author`="Grimmond, J. K., Brown, S. D., Gronau, Q. F., & Hawkins, G. E.", 
-      `year`=2026, 
-      `title`="lasars: Explore Response Style in Survey Responding", 
-      `publisher`="[R package]. Retrieved from https://CRAN.R-project.org/package=lasars ", 
-      `url`="https://CRAN.R-project.org/package=lasars ")
+        `url`="https://CRAN.R-project.org/package=ggplot2")
+
     )

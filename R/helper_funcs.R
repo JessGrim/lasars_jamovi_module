@@ -108,13 +108,16 @@ check_response_options <- function(self) {
     if (is.factor(response_values))
       response_values <- suppressWarnings(as.numeric(as.character(response_values)))
 
-    if (any(!is.na(response_values) & response_values > resp_opts)) {
-      msg <- paste0(
-        "Values greater than ", resp_opts,
-        " (current value in 'Number of response options' box) in ",
-        response_col,
-        " column"
-      )
+    if (any(!is.na(response_values) &
+            (response_values > resp_opts |
+             response_values < 1 |
+             response_values %% 1 != 0))) { {
+               msg <- paste0(
+                 "Responses in the '", response_col,
+                 "' column must be whole numbers between 1 and ",
+                 resp_opts, "."
+               )
+      
       notice <- jmvcore::Notice$new(options = self$options, name = 'outOfBoundsRespOpts')
       notice$setContent(msg)
       self$results$insert(1, notice)
