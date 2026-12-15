@@ -41,6 +41,9 @@ items:
           title: SE
           type: number
           format: zto
+      refs:
+        - lasarsPaper2026
+        - lasars
   
     - name: rs_desc
       title: Response Style Descriptives
@@ -78,6 +81,9 @@ items:
           title: SE
           type: number
           format: zto
+      refs:
+        - lasarsPaper2026
+        - lasars
 
     - name: pairs_plot
       title: De-Biased Latent State Correlations
@@ -112,3 +118,6 @@ items:
         - rev_label
         - estDirectPref
         - resp_opts
+      refs:
+        - lasarsPaper2026
+        - lasars

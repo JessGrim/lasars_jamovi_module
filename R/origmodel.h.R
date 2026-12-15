@@ -146,7 +146,8 @@ origmodelResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `type`="number", 
                         `format`="zto")),
                 refs=list(
-                    "latstatonly2025")))
+                    "latstatonly2025",
+                    "lasars")))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="pairs_plot",
@@ -178,7 +179,10 @@ origmodelResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "latent_state",
                     "direction",
                     "rev_label",
-                    "resp_opts")))}))
+                    "resp_opts"),
+                refs=list(
+                    "latstatonly2025",
+                    "lasars")))}))
 
 origmodelBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     "origmodelBase",

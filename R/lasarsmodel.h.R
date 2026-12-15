@@ -154,7 +154,10 @@ lasarsmodelResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                         `name`="se", 
                         `title`="SE", 
                         `type`="number", 
-                        `format`="zto"))))
+                        `format`="zto")),
+                refs=list(
+                    "lasarsPaper2026",
+                    "lasars")))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="rs_desc",
@@ -197,7 +200,10 @@ lasarsmodelResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                         `name`="se", 
                         `title`="SE", 
                         `type`="number", 
-                        `format`="zto"))))
+                        `format`="zto")),
+                refs=list(
+                    "lasarsPaper2026",
+                    "lasars")))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="pairs_plot",
@@ -231,7 +237,10 @@ lasarsmodelResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                     "direction",
                     "rev_label",
                     "estDirectPref",
-                    "resp_opts")))}))
+                    "resp_opts"),
+                refs=list(
+                    "lasarsPaper2026",
+                    "lasars")))}))
 
 lasarsmodelBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     "lasarsmodelBase",

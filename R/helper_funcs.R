@@ -111,7 +111,7 @@ check_response_options <- function(self) {
     if (any(!is.na(response_values) &
             (response_values > resp_opts |
              response_values < 1 |
-             response_values %% 1 != 0))) { {
+             response_values %% 1 != 0))) {
                msg <- paste0(
                  "Responses in the '", response_col,
                  "' column must be whole numbers between 1 and ",
