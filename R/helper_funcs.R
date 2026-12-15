@@ -9,6 +9,16 @@ check_required_inputs <- function(options) {
   is.null(options$subject) || is.null(options$response) || is.null(options$latent_state)
 }
 
+check_response_type <- function(options){
+  if(!is.numeric(options$response)){
+    msg <- "Response variable must be a continuous, numeric variable.\n" 
+    notice <- jmvcore::Notice$new(options = self$options, name = 'respNotNum')
+    notice$setContent(msg)
+    self$results$insert(1, notice)
+    return(FALSE)
+  }
+}
+
 check_direction_requirements <- function(self,
                                          direction_required = TRUE,
                                          dir_var_name = 'direction',
@@ -118,18 +128,6 @@ check_response_options <- function(self) {
 # -----------------------------------------------------------------------------
 # Shared model utilities
 # -----------------------------------------------------------------------------
-
-make_thresholds <- function(K, centrePref_alpha, oddsPref_gamma, directionPref_omega) {
-  lambda <- numeric(K - 1)
-  G <- pnorm(oddsPref_gamma)
-  lowers <- 1:floor(K / 2)
-  lambda[lowers] <- exp(centrePref_alpha) * (-(K - 2) / 2) * G^(lowers - 1) - directionPref_omega
-  uppers <- ceiling((K + 0.1) / 2):(K - 1)
-  lambda[uppers] <- exp(centrePref_alpha) * ((K - 2) / 2) * G^(K - 1 - uppers) - directionPref_omega
-  if ((K %% 2) == 0)
-    lambda[K / 2] <- directionPref_omega
-  lambda
-}
 
 build_mu_parameter_names <- function(data, latent_state) {
   if (is.null(latent_state) || is.null(data[[latent_state]]))
