@@ -1,6 +1,6 @@
 ---
 title: Explore and Control Response Style in Survey Responding
-name: lasars
+name: jlasars
 version: 1.2.1
 jms: '1.0'
 authors:
@@ -9,20 +9,20 @@ maintainer: Jess Grimmond <jess.grimmond@newcastle.edu.au>
 date: '2026-07-10'
 type: R
 description: >-
-  This module allows users apply the Latent State and Response Style (LaSARS)
+  This module allows users apply the Latent State and Response Style (LASARS)
   model over survey data using maximum likelihood estimation. In doing so,
   less-biased estimates of latent states can be obtained, alongside
   interpretable response style parameters. 
 analyses:
   - title: Latent State and Response Style
     name: lasarsmodel
-    ns: lasars
+    ns: jlasars
     category: analyses
     menuGroup: lasars
     menuTitle: Latent State and Response Style
   - title: Latent State Only
     name: origmodel
-    ns: lasars
+    ns: jlasars
     category: analyses
     menuGroup: lasars
     menuTitle: Latent State Only

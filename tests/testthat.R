@@ -7,6 +7,6 @@
 # * https://testthat.r-lib.org/articles/special-files.html
 
 library(testthat)
-library(lasars)
+library(jlasars)
 
-test_check("lasars")
+test_check("jlasars")

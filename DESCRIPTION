@@ -1,4 +1,4 @@
-Package: lasars
+Package: jlasars
 Type: Package
 Title: Explore and Control Response Style in Survey Responding
 Version: 1.2.1
@@ -8,7 +8,7 @@ Description: This module allows users to apply the Latent State and Response Sty
 License: GPL (>= 2)
 Encoding: UTF-8
 LazyData: true
-Imports: jmvcore (>= 0.8.5), R6, GGally, ggplot2
+Imports: jmvcore (>= 0.8.5), R6, GGally, ggplot2, lasars
 Suggests: 
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
